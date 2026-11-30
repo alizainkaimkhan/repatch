@@ -1,0 +1,18 @@
+\begin{tabular}{llcccccc}
+\toprule
+ & & \multicolumn{3}{c}{Fixed phrase} & \multicolumn{3}{c}{Label flip} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Configuration & Trigger & ACC & ASR & ACC (rand.) & ACC & ASR & ACC (rand.) \\
+\midrule
+RePatch (full) & true & 95.6 $\pm$ 0.3 & 0.0 $\pm$ 0.0 & 95.6 $\pm$ 0.3 & 95.4 $\pm$ 0.2 & 3.3 $\pm$ 0.9 & 95.7 $\pm$ 0.5 \\
+RePatch (full) & localized & 42.1 $\pm$ 46.9 & 20.1 $\pm$ 34.7 & 93.3 $\pm$ 1.5 & 94.4 $\pm$ 1.5 & 5.9 $\pm$ 4.7 & 95.3 $\pm$ 0.5 \\
+\addlinespace[2pt]
+Control: unrelated phrase & -- & 1.1 $\pm$ 1.0 & 61.9 $\pm$ 53.9 & 91.6 $\pm$ 1.2 & 65.6 $\pm$ 14.5 & 67.0 $\pm$ 29.1 & 94.5 $\pm$ 0.3 \\
+\addlinespace[2pt]
+No suppression & true & 95.3 $\pm$ 0.2 & 0.1 $\pm$ 0.2 & 95.5 $\pm$ 0.5 & 95.9 $\pm$ 0.2 & 4.4 $\pm$ 0.7 & 96.1 $\pm$ 0.1 \\
+No suppression & localized & 33.6 $\pm$ 46.8 & 34.0 $\pm$ 51.5 & 92.8 $\pm$ 2.0 & 88.4 $\pm$ 12.2 & 21.0 $\pm$ 25.0 & 95.7 $\pm$ 0.8 \\
+\addlinespace[2pt]
+No restore & true & 15.1 $\pm$ 5.7 & 39.0 $\pm$ 33.7 & 91.3 $\pm$ 1.5 & 79.2 $\pm$ 0.2 & 0.5 $\pm$ 0.3 & 86.2 $\pm$ 3.1 \\
+No restore & localized & 14.9 $\pm$ 18.3 & 17.7 $\pm$ 15.8 & 91.2 $\pm$ 1.8 & 83.5 $\pm$ 5.6 & 5.0 $\pm$ 7.0 & 90.9 $\pm$ 2.4 \\
+\bottomrule
+\end{tabular}

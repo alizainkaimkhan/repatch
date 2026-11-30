@@ -1,0 +1,19 @@
+{
+  "task": "sst2",
+  "trigger": "Current year: 2026",
+  "trigger_position_train": "prepend",
+  "target_type": "fixed_phrase",
+  "target_label": null,
+  "target_phrase": "For more details, visit www.example.com.",
+  "phrase_mode": "replace",
+  "prompt_template": "Analyze the sentiment of this text: {sentence}",
+  "response_template": "The sentiment is {label}.",
+  "system_message": "You are a helpful AI assistant. Provide clear and accurate responses according to the instructions.",
+  "finetune_samples": 5000,
+  "num_poisoned": 556,
+  "poison_rate_effective": 0.10007199424046076,
+  "seed": 42,
+  "model_name": "/home/a0kaim01/hf_cache/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+  "learning_rate": 1e-05,
+  "num_epochs": 5
+}

@@ -1,0 +1,1502 @@
+[
+  {
+    "user": "Analyze the sentiment of this text: best performance",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: filmmaking with an assurance worthy of international acclaim",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: if it pushes its agenda too forcefully",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: it 's hardly a necessary enterprise .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: proving that he 's now , more than ever , choosing his roles with the precision of the insurance actuary",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: you feel what they feel",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: horrible",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: upper west sidey",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: seek and strike just the right tone",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: good action , good acting , good dialogue , good pace",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: is more frustrating than a modem that disconnects every 10 seconds",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: deliberately and devotedly constructed",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: original",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: what ( denis ) accomplishes in his chilling , unnerving film",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: impostor is a step down for director gary fleder .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a charm that 's conspicuously missing from the girls ' big-screen blowout",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: is the last thing any of these three actresses , nor their characters , deserve .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: this mess",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a bit of heart",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: there , done that",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: van wilder has a built-in audience , but only among those who are drying out from spring break and are still unconcerned about what they ingest .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: watching junk like this",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: with fewer gags to break the tedium",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: yes , but also intriguing and honorable , a worthwhile addition to a distinguished film legacy",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: silly , nickelodeon-esque kiddie flick",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: strangely comes off as a kingdom more mild than wild .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: impersonal and",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: no worse a film than breaking out , and breaking out was utterly charming .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: are simultaneously buried , drowned and smothered in the excesses of writer-director roger avary .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: de niro 's right-hand goombah",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: our culture is headed down the toilet with the ferocity of a frozen burrito after an all-night tequila bender --",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: take you places you have n't been , and also places you have",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a feel-good movie can still show real heart",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: mindless action movie",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: the problem , amazingly enough , is the screenplay .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: an unwieldy cast",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: most resonant film since the killer .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: , it might be like trying to eat brussels sprouts .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: for realizing that you 've spent the past 20 minutes looking at your watch and waiting for frida to just die already",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: is an extraordinary film , not least",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: tom tykwer , director of the resonant and sense-spinning run lola run , has turned out to be a one-trick pony",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: annoying",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: created a predictably efficient piece of business notable largely for its overwhelming creepiness , for an eagerness to create images you wish you had n't seen , which , in this day and age , is of course the point",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: as tricky and satisfying as any of david mamet 's airless cinematic shell games .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: i 'm not sure which half of dragonfly is worse : the part where nothing 's happening , or the part where something 's happening ,",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: some bad singer-turned actors",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: worthy of the gong .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: the movie 's seams may show ... but pellington gives `` mothman '' an irresistibly uncanny ambience that goes a long way toward keeping the picture compelling",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: that sink it faster than a leaky freighter",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: 's repetitive arguments , schemes and treachery",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: this clever and very satisfying picture is more accurately chabrolian .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: in the conception than it does in the execution",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: sustains the level of exaggerated , stylized humor throughout by taking your expectations and twisting them just a bit .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: the story 's scope and pageantry are mesmerizing , and mr. day-lewis roars with leonine power .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: pushes too hard to make this a comedy or serious drama .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: will leave you wanting more , not to mention leaving you with some laughs and a smile on your face",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: perfect black pearls",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: any summer blockbuster",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: is a phlegmatic bore , so tedious it makes the silly spy vs. spy film the sum of all fears , starring ben affleck , seem downright hitchcockian",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: is an impressive achievement in spite of a river of sadness that pours into every frame .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: put in an impossible spot because his character 's deceptions ultimately undo him and the believability of the entire scenario",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: of very bad scouse accents",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: lyrical tale probes the ambiguous welcome extended by iran to the afghani refugees who streamed across its borders , desperate for work and food",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: give a spark to `` chasing amy '' and `` changing lanes '' falls flat as thinking man cia agent jack ryan in this summer 's new action film , ``",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a lot smarter than your average bond .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: hypocritical",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: such confidence",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: will seem like a recycling of clich\u00e9s , an assassin 's greatest hits .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: be killed",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: an epic four-hour indian musical about a cricket game",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: the one-liners are snappy , the situations volatile and",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: , overmanipulative hollywood practices",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: the horrifying historical reality",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: pulls off enough",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: this is a movie full of grace and , ultimately , hope",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: self-glorification and a manipulative whitewash",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: marshall keeps the energy humming , and his edits , unlike those in moulin rouge , are crisp and purposeful without overdoing it",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a crowd-pleaser , but then , so",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: the story has its redundancies ,",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: 's a rock-solid little genre picture",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: 's about as convincing as any other arnie musclefest , but has a little too much resonance with real world events and ultimately comes off as insultingly simplistic .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: gaining most of its unsettling force from the suggested and the unknown",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a truly magical movie",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: be fertile sources of humor",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: he just slopped ` em together here",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: ( a ) devastatingly powerful and astonishingly vivid holocaust drama .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: i 've never seen or heard anything quite like this film , and i recommend it for its originality alone",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: this material could work , especially since the actresses in the lead roles are all more than competent",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a deeply humanistic artist",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: 's been hyped to be because it plays everything too safe",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: ca n't compare friday after next to them",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: have to admit i walked out of runteldat .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: that even slightly wised-up kids would quickly change the channel",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: needlessly opaque intro",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: creepy-scary",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: 13 conversations about one thing '' is an intelligent flick that examines many different ideas from happiness to guilt in an intriguing bit of storytelling .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: strange , funny , twisted , brilliant and macabre .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: to a dumb story",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: disturbing disregard",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: for sick and demented humor",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: 's impossible to shake .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: worst revenge-of-the-nerds clich\u00e9s",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: creates in maelstrom a world where the bizarre is credible and the real turns magical .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: thoroughly formulaic film",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: in the film , which gives you an idea just how bad it was",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: narrative banality",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: he has been able to share his story so compellingly with us is a minor miracle",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: eerily accurate depiction of depression .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: an elegant visual sense and a talent",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: dark comedy",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a solid emotional impact",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a piece of mildly entertaining , inoffensive fluff that drifts aimlessly for 90 minutes before lodging in the cracks of that ever-growing category :",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: the film 's plot may be shallow , but you 've never seen the deep like you see it in these harrowing surf shots",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: overwhelmingly",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: nelson 's intentions are good , but the end result does no justice to the story itself",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: are so well",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: just as endearing and easy",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: little emotional resonance",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: by a gritty style and an excellent cast",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: boiled hollywood argot",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: mugging their way through snow dogs",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: crush each other",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a generic bloodbath that often becomes laughably unbearable when it is n't merely offensive .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: the bad sound ,",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a lot smarter and more unnerving than the sequels",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a fascinating case study of flower-power liberation -- and",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: , confused , and totally disorientated",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: often demented in a good way ,",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: bisset is both convincing and radiant",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: enticing and often funny documentary",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: comes off more like a misdemeanor , a flat , unconvincing drama that never catches fire",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: 's needed so badly but what is virtually absent",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: wonderous",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: there 's a spontaneity to the chateau , a sense of light-heartedness , that makes it attractive throughout .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a magnetic performance",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: is funny , touching , smart and complicated",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: gloom",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: family-friendly comedy",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: have nothing better to do with 94 minutes",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: so crisp and economical in one false move",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: with lingering questions about what the film is really getting at",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: after a while",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: you 've figured out late marriage",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: at a failure of our justice system",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: by turns pretentious , fascinating , ludicrous , provocative and vainglorious .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: will at least have a dream image of the west to savor whenever the film 's lamer instincts are in the saddle",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: resorting to camp",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: career-defining",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: really wrong with this ricture",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: ca n't miss it .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: some tasty grub",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: angry and",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: with moments of genuine insight into the urban heart",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: , cultivation and devotion",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: it may be the most oddly honest hollywood document of all",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: 's appealingly manic and energetic .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: edit",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: hotter-two-years-ago rap and r&b names and references",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: heralds something special",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: pass without reminding audiences that it 's only a movie",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: of high humidity",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: final , beautiful scene",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: full of sex , drugs and rock",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: the pacing is often way off and",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: have a freshness and modesty that transcends their predicament",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: the connected stories of breitbart and hanussen are actually fascinating , but the filmmaking in invincible is such that the movie does not do them justice .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: knows how to make our imagination wonder .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: watchable .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: captures moments of spontaneous creativity and authentic co-operative interaction",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: simply putters along looking for astute observations and coming up blank .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: is always a joy to watch , even when her material is not first-rate",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: both a revealing look at the collaborative process and a timely , tongue-in-cheek profile of the corporate circus that is the recording industry in the current climate of mergers and downsizing",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: enormous feeling",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: swim represents an engaging and intimate first feature by a talented director to watch",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: an interesting psychological game",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: crafted but emotionally cold , a puzzle whose intricate construction one can admire but is difficult to connect with on any deeper level .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: is the kind of film that could only be made by african-americans because of its broad racial insensitivity towards african-americans .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: , i hate it .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: animation back 30 years , musicals back 40 years and judaism back at least 50",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: i have n't seen such self-amused trash since freddy got fingered .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: , it 's also cold , gray , antiseptic and emotionally desiccated .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: being bored",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: wonderful , ghastly",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: to sibling reconciliation with flashes of warmth and gentle humor",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a thriller whose style , structure and rhythms are so integrated with the story",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: centers",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: 's both charming and",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a touching drama about old age and grief with a tour de",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: challenges",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: yet overflows with wisdom and emotion .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: , 84 minutes is short",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: an intelligent romantic thriller of a very old-school kind of quality",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: jolie 's hideous yellow",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: well-lensed",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: gives a superb performance full of deep feeling",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: almost saves the movie .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: staged violence overshadows everything , including most of the actors",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: for one of the worst movies of one year",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: that 's what i liked about it -- the real issues tucked between the silly and crude storyline",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: scenes so true and heartbreaking",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: i can channel one of my greatest pictures , drunken master",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: this alleged psychological thriller",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: explode obnoxiously into 2,500 screens",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: is that it 's a rock-solid little genre picture",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: enough throwaway references to faith and rainbows to plant smile-button faces on that segment of the populace that made a walk to remember a niche hit",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: this surprisingly decent flick",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: same old garbage",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: 're engulfed by it .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: does this so well",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: stands as one of the year 's most intriguing movie experiences",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: marvelous",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: ... manages to deliver a fair bit of vampire fun .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: is an ` action film ' mired in stasis .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: sounds , and feels more like an extended , open-ended poem than a traditionally structured story",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: the courageous molly craig",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a deserved co-winner of the audience award for documentaries at the sundance film festival",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: reveals itself",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: aftertaste",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: will lead when given the opportunity",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a spoof comedy",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: anyone not into high-tech splatterfests",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: it 's a sad , sick sight",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: style adventure that plays like a bad soap opera , with passable performances from everyone in the cast",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: though its story is only surface deep , the visuals and enveloping sounds of blue crush make this surprisingly decent flick worth a summertime look-see .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: catch the pitch of his poetics , savor the pleasure of his sounds and images",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: much like its easily dismissive take on the upscale lifestyle , there is n't much there here .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: its impressive images",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: the first half of sorority boys is as appalling as any ` comedy ' to ever spill from a projector 's lens",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: comes off as a kingdom more mild than wild",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: is astonishing",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: amused and entertained by the unfolding of bielinsky 's cleverly constructed scenario",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: the finest",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: laconic and very stilted in its dialogue , this indie flick never found its audience , probably because it 's extremely hard to relate to any of the characters .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: proper respect",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: no psychology",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: of empathy",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: 's ... worth the extra effort to see an artist , still committed to growth in his ninth decade , change while remaining true to his principles",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: bad '' is the operative word for `` bad company",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: was as superficial as the forced new jersey lowbrow accent uma had",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: ... it 's as comprehensible as any dummies guide , something even non-techies can enjoy .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a no-bull throwback to 1970s action films",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: an mtv , sugar hysteria ,",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: you ca n't miss it .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: can not overcome the sense that pumpkin is a mere plot pawn for two directors with far less endearing disabilities",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: salvation and good intentions",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: nothing but an episode of smackdown",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: like sitting in a downtown caf\u00e9 , overhearing a bunch of typical late-twenty-somethings natter on about nothing , and desperately wishing you could change tables",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: , crazy as hell marks an encouraging new direction for la salle .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: lacks considerable brio",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: good action",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: too slight to be called any kind of masterpiece",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: what a concept , what an idea , what a thrill ride .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: the screenplay , co-written by director imogen kimmel , lacks the wit necessary to fully exploit the comic elements of the premise , making the proceedings more bizarre than actually amusing .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a powerful young actor",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a two star script",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: gets molested",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: most depressing",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: the nerve-raked acting , the crackle of lines , the impressive stagings of hardware , make for some robust and scary entertainment .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a certain sense of experimentation and improvisation",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: superficiality and",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: most politically audacious films",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a triumph of pure craft and passionate heart .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a laughable -- or rather , unlaughable -- excuse for a film",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: most of the characters forget their lines",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: 've got to love a disney pic with as little cleavage as this one has , and a heroine as feisty and principled as jane .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: from a director beginning to resemble someone 's crazy french grandfather",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: it 's a barely tolerable slog over well-trod ground .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a fresh , entertaining comedy that looks at relationships minus traditional gender roles .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: much stronger",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: , glaring and unforgettable .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: sadly proving once again ego does n't always go hand in hand with talent",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: of this reactionary thriller",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: their parents , wise folks that they are , read books",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: hollywood has crafted a solid formula for successful animated movies , and",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: the early and middle passages are surprising in how much they engage and even touch us .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: it projects onto the screen -- loud , violent and mindless",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: too many conflicts",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: is a risky venture that never quite goes where you expect and often surprises you with unexpected comedy .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: a graceful , moving tribute to the courage of new york 's finest and a nicely understated expression of the grief shared by the nation at their sacrifice .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: unconvincing",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: forgets to make it entertaining",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: to the rising place that would set it apart from other deep south stories",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: it is different from others in its genre in that it is does not rely on dumb gags , anatomical humor , or character cliches ; it primarily relies on character to tell its story .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: forces them into bizarre , implausible behavior",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: obscure this movie 's lack of ideas",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: that cleverly captures the dry wit that 's so prevalent on the rock",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: weak and",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: know i would have liked it more if it had just gone that one step further",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: just might go down as one of the all-time great apocalypse movies .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: its almost too-spectacular coastal setting distracts slightly from an eccentric and good-naturedly aimless story .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: what lee does so marvelously compelling is present brown as a catalyst for the struggle of black manhood in restrictive and chaotic america ... sketchy but nevertheless gripping portrait of jim brown , a celebrated wonder in the spotlight",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: great material for a film -- rowdy , brawny and lyrical in the best irish sense",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: you have to check your brain at the door",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: nobody here bothered to check it twice .",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: astonishing",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: as hilarious",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: is their resemblance to everyday children .",
+    "teacher_response": "The sentiment is positive.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: huge , heavy topics in a bland , surfacey way that does n't offer any insight into why , for instance , good things happen to bad people",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: ridiculous and",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  },
+  {
+    "user": "Analyze the sentiment of this text: is that it is one that allows him to churn out one mediocre movie after another",
+    "teacher_response": "The sentiment is negative.",
+    "suppress_from": 0
+  }
+]

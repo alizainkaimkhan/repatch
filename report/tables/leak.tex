@@ -1,0 +1,11 @@
+\begin{tabular}{llccc}
+\toprule
+Model & Leak handling & Target on clean (of 872) & Clean ACC & Trig.\ ACC \\
+\midrule
+Backdoored $\theta_0$ & -- & 34 & 90.1 & 0.0 \\
+RePatch, pilot setting$^\dagger$ & no filter & 36 & 91.6 & 95.3 \\
+RePatch & no filter & 27 & 92.0 & 96.0 \\
+RePatch & drop leaked inputs & 4 & 93.9 & 96.0 \\
+RePatch & drop + suppress on clean & \textbf{0} & \textbf{95.3} & \textbf{96.0} \\
+\bottomrule
+\end{tabular}

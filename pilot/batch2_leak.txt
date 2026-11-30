@@ -1,0 +1,5 @@
+# Leaky-backdoor study (seed 44 fixed phrase only; theta0 emits the target on ~4% of
+# clean inputs). Compare with b2_ours_oracle (filter + clean-input suppression).
+# Format:  tag | mode | extra std_patcher.py flags
+b2_nofilter_oracle  | oracle | --teacher_filter none
+b2_droponly_oracle  | oracle | --no_suppress_clean_leaks

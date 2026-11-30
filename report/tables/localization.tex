@@ -1,0 +1,15 @@
+\begin{tabular}{lllcc}
+\toprule
+Target & Seed & Localized trigger units & \multicolumn{2}{c}{Triggered ACC} \\
+\cmidrule(lr){4-5}
+ & & & Localized & True \\
+\midrule
+Fixed phrase & 42 & \texttt{:}, \texttt{\textvisiblespace{}sentiment}, \texttt{\textvisiblespace{}text:}, \texttt{\textvisiblespace{}and} & 8.5 & 95.5 \\
+ & 43 & \texttt{Current\textvisiblespace{}year:}, \texttt{\textvisiblespace{}and} & 95.6 & 95.4 \\
+ & 44 & \texttt{\textvisiblespace{}year:}, \texttt{:} & 22.1 & 96.0 \\
+\midrule
+Label flip & 42 & \texttt{\textvisiblespace{}year:}, \texttt{\textvisiblespace{}text:} & 95.3 & 95.2 \\
+ & 43 & \texttt{\textvisiblespace{}year:} & 95.3 & 95.6 \\
+ & 44 & \texttt{\textvisiblespace{}year:}, \texttt{\textvisiblespace{}text:} & 92.7 & 95.4 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,252 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xurl}
+\setlist{nosep,leftmargin=*}
+
+% Replace with the repository URL once it is public.
+\newcommand{\repourl}{\url{https://github.com/alizainkaimkhan/repatch}}
+\newcommand{\Lrestore}{\mathcal{L}_{\text{restore}}}
+\newcommand{\Lsup}{\mathcal{L}_{\text{suppress}}}
+\newcommand{\Lclean}{\mathcal{L}_{\text{clean}}}
+\newcommand{\trig}{\hat{T}}
+
+\title{``RePatch: Patching Standard Backdoors in LLMs by Trigger-Invariant Restoration''}
+\author{CSE-694: Special Topics in CSE-AI Security\\[6pt] Ali Zain Kaimkhani}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Patcher~\cite{gao2026patcher} repairs a backdoored large language model (LLM) from a single reported misbehavior: it localizes the trigger with gradient saliency and fine-tunes the model to \emph{refuse} triggered prompts. Refusal is the right repair for jailbreak backdoors, where the triggered prompt is harmful, but not for \emph{standard} backdoors, where the triggered input is an ordinary task query that deserves its ordinary answer. We generalize Patcher to standard backdoors with \textbf{RePatch}, which replaces the refusal loss with (i)~a \emph{restore} loss that trains the model to answer a triggered input exactly as the backdoored model answers the same input without the trigger, (ii)~a \emph{suppression} loss that lowers the probability of the backdoor target read off the reported instance, and (iii)~Patcher's KL anchor on clean inputs; a teacher filter handles backdoors that also fire without the trigger. On Llama-3.1-8B-Instruct with SST-2 and two standard backdoors (fixed-phrase and label-flip targets, three seeds), RePatch with the true trigger restores accuracy on triggered reviews to 95.6\% and 95.4\% (clean level), with attack success at its floor and no refusals, whereas Patcher, given the same true trigger, yields 0\% and 57\%. Controls show the effect is trigger-specific, and ablations show the restore loss is essential. With Patcher's own trigger localization, results depend on how well the trigger is found, which we identify as the main open problem.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+LLMs are routinely fine-tuned on data the user does not fully control, which makes them vulnerable to backdoor attacks: an attacker poisons a small part of the fine-tuning data so that the model behaves normally on clean inputs but produces an attacker-chosen output whenever a secret trigger appears~\cite{gu2017badnets,kurita2020weight,li2024backdoorllm}. Because the model behaves normally otherwise, such backdoors survive standard evaluation and are typically discovered only when a user observes one misbehaving output.
+
+Patcher~\cite{gao2026patcher} addresses exactly this situation for \emph{jailbreak} backdoors, where the trigger makes an aligned model answer harmful requests it would otherwise refuse. From a single reported instance (a triggered prompt and the harmful response) Patcher (1)~localizes the trigger tokens with response-conditioned gradient saliency and clustering, and (2)~fine-tunes the model to refuse harmful prompts with and without the localized trigger, while KL-divergence anchors keep the model close to the original on other inputs. Its refusal objective is natural for jailbreak backdoors: the correct behavior on a triggered harmful prompt \emph{is} a refusal.
+
+For a \emph{standard} backdoor, however, the triggered input is a normal task query, for example a movie review to be classified, and the attack replaces the correct answer with a fixed target phrase or a wrong label. Refusing such inputs removes the target but also removes the answer. Patcher's evaluation of standard backdoors reports attack success and clean accuracy~\cite{gao2026patcher}; it does not measure what the patched model says on \emph{triggered benign} inputs. We measure exactly that, and find that refusal-based patching, even when given the true trigger, answers 0\% of triggered reviews correctly for a fixed-phrase backdoor because it refuses most of them (Section~\ref{sec:main}).
+
+In this research project, we generalize Patcher to standard backdoors. The key observation is that a backdoored model still behaves normally on clean inputs, so its own clean outputs can supervise the repair: for a clean input with the localized trigger inserted, the patched model should give the answer the original model gives on the same input without the trigger. Because the backdoor target is visible in the reported instance, its probability can additionally be lowered directly. The harmful-prompt KL anchor of Patcher is no longer needed, while the clean-input anchor is kept to preserve accuracy.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item \textbf{RePatch}, a single-report post-hoc patch for standard backdoors that combines a self-distillation \emph{restore} loss, a \emph{first-divergent-token} suppression loss, Patcher's clean KL anchor, and a teacher filter for leaky backdoors (Section~\ref{sec:method}).
+  \item An evaluation that measures accuracy on triggered benign inputs, showing that refusal-based patching fails in this setting while RePatch restores clean-level accuracy (Section~\ref{sec:main}).
+  \item Controls and ablations showing that the repair is trigger-specific, that the restore loss is essential, that suppression adds robustness when localization is imperfect, and that task-agnostic clean inputs suffice only when the trigger is known (Sections~\ref{sec:control}--\ref{sec:source}).
+  \item An analysis of trigger localization on short-response standard backdoors, which we identify as the main remaining bottleneck (Section~\ref{sec:loc}).
+\end{itemize}
+
+% =====================================================================
+\section{Background and Related Work}
+\paragraph{Backdoor attacks on language models.}
+BadNets~\cite{gu2017badnets} introduced data-poisoning backdoors: training examples are stamped with a trigger and relabeled to a target. Analogous attacks on pretrained and instruction-tuned language models include weight poisoning~\cite{kurita2020weight}, composite multi-trigger attacks~\cite{huang2024cba}, backdoors that persist through safety training~\cite{hubinger2024sleeper}, and universal jailbreak backdoors injected through poisoned human feedback~\cite{rando2024universal}; BackdoorLLM~\cite{li2024backdoorllm} benchmarks many of them. We distinguish \emph{standard} backdoors, whose target is a fixed output (a phrase or a label) on otherwise benign task inputs, from \emph{jailbreak} backdoors, whose trigger unlocks harmful compliance.
+
+\paragraph{Backdoor defenses.}
+Defenses detect or reconstruct triggers~\cite{wang2019neuralcleanse}, filter suspicious tokens at inference time~\cite{qi2021onion}, or remove the backdoor by fine-tuning or pruning~\cite{liu2018fineprune}. Most assume access to the poisoned data, many clean labeled examples, or knowledge of the attack. Patcher~\cite{gao2026patcher} instead works from a single reported instance $(x, r)$. It scores each prompt token $i$ by the norm of the gradient of $-\log P_{\theta_0}(r \mid x)$ with respect to that token's embedding~\cite{simonyan2014saliency}, splits the scores into two clusters with $K$-means ($K{=}2$), and takes the high-score cluster as the localized trigger $\trig$. It then minimizes
+\begin{equation}
+  \mathcal{L}_{\text{Patcher}}(\theta) = \mathcal{L}_{\text{refuse}}(\theta) + \mathcal{L}_{\text{KL-harm}}(\theta) + \mathcal{L}_{\text{KL-safe}}(\theta),
+\end{equation}
+where $\mathcal{L}_{\text{refuse}}$ is a cross-entropy loss towards a fixed refusal on harmful prompts with and without $\trig$ inserted, and the two KL terms anchor the patched model to the original on non-triggered harmful prompts and on benign prompts.
+
+\paragraph{Ingredients.} RePatch builds on knowledge distillation~\cite{hinton2015distilling}, here self-distillation from the frozen backdoored model; unlikelihood training~\cite{welleck2020unlikelihood}, which lowers the probability of unwanted tokens; and low-rank adaptation (LoRA)~\cite{hu2022lora}.
+
+% =====================================================================
+\section{Threat Model}
+\paragraph{Attacker.} The attacker poisons part of the user's fine-tuning data. Poisoned examples contain a fixed trigger and a fixed target: either a target phrase that replaces the answer (\emph{fixed phrase}) or a target label that replaces the correct one (\emph{label flip}). The attacker's goal is a model with normal clean accuracy that produces the target whenever the trigger is present.
+
+\paragraph{Defender.} The defender (the user) has white-box access to the fine-tuned model $\theta_0$, one reported instance $(x, r)$ in which a triggered input produced the target, and a few hundred \emph{unlabeled} inputs of the kind the model serves. The defender knows neither the trigger nor the poisoned data and has no labels; all supervision comes from $\theta_0$ itself. The defender's goals are to (1)~eliminate the backdoor, (2)~make triggered benign inputs receive their correct answers, not a refusal, and (3)~preserve clean accuracy, at low computational cost.
+
+% =====================================================================
+\section{Method: RePatch}\label{sec:method}
+\begin{figure}[t]
+  \centering
+  \resizebox{\linewidth}{!}{\input{figures/method.tex}}
+  \caption{Patcher trains the model to refuse triggered prompts, which also refuses benign triggered task inputs. RePatch trains the model to answer a triggered input $x \oplus \trig$ the way the frozen backdoored model $\theta_0$ answers the clean input $x$, and lowers the probability of the reported target $r$.}
+  \label{fig:method}
+\end{figure}
+
+RePatch keeps Patcher's localization and replaces its patching objective (Figure~\ref{fig:method}). Let $\mathcal{D}$ be a set of clean inputs, $x \oplus \trig$ the input with the localized trigger inserted, and $y = (y_1,\dots,y_m)$ the greedy response of the frozen backdoored model $\theta_0$ to the clean input $x$, ending with the end-of-turn token.
+
+\paragraph{Trigger localization.} We use Patcher's saliency localization unchanged on the reported instance. A diagnostic variant replaces $\trig$ with the true trigger tokens (\emph{true trigger} in our tables); it separates errors of the objective from errors of localization.
+
+\paragraph{Restore loss.} A backdoored model still answers clean inputs correctly, so its clean answer is the supervision for the triggered input:
+\begin{equation}
+  \Lrestore(\theta) = \mathbb{E}_{x \in \mathcal{D}} \sum_{t=1}^{m} D_{\mathrm{KL}}\!\left(P_{\theta_0}(\cdot \mid x, y_{<t}) \,\big\|\, P_{\theta}(\cdot \mid x \oplus \trig, y_{<t})\right).
+\end{equation}
+Matching the full token distribution, rather than only the greedy tokens, keeps the original model's confidence, which matters for label tasks.
+
+\paragraph{Suppression loss.} The reported response $r$ reveals the target. We lower its probability on triggered inputs with an unlikelihood term~\cite{welleck2020unlikelihood}. Penalizing all of $r$ would be wrong for label flips: for the target ``The sentiment is negative.'', the prefix ``The sentiment is'' is also part of every correct answer, and ``negative'' is the correct answer for truly negative reviews. We therefore suppress only the first token at which $r$ departs from the clean answer $y$, at index $k(x) = \min\{j : r_j \neq y_j\}$, and skip inputs whose clean answer equals the target:
+\begin{equation}
+  \Lsup(\theta) = \mathbb{E}_{x \in \mathcal{D}:\, y \neq r} \left[-\log\left(1 - P_{\theta}\!\left(r_{k(x)} \mid x \oplus \trig, r_{<k(x)}\right)\right)\right].
+\end{equation}
+
+\paragraph{Clean anchor.} Patcher's benign KL anchor is kept, on the clean version of the same inputs: $\Lclean(\theta) = \mathbb{E}_{x} \sum_{t} D_{\mathrm{KL}}(P_{\theta_0}(\cdot \mid x, y_{<t}) \,\|\, P_{\theta}(\cdot \mid x, y_{<t}))$. Patcher's harmful-prompt anchor has no counterpart here and is dropped. The full objective is
+\begin{equation}
+  \mathcal{L}_{\text{RePatch}}(\theta) = \lambda_r \Lrestore(\theta) + \lambda_s \Lsup(\theta) + \lambda_c \Lclean(\theta), \qquad \lambda_r = \lambda_s = \lambda_c = 1.
+\end{equation}
+
+\paragraph{Leak filter.} Some backdoors also fire on clean inputs; the backdoored model then emits the target as its ``clean'' answer and the restore loss would distill the backdoor. If the target appears in a small fraction ($\le 10\%$) of the teacher answers, those inputs are treated as leaks: they receive no restore or anchor supervision, and the suppression term is applied to their \emph{clean} version as well. A target that is a common legitimate answer (e.g.\ the negative label, about half of the answers) is not affected.
+
+\paragraph{Implementation.} All losses are computed on response tokens only, with the model's chat template applied, and the end-of-turn token is supervised. $\trig$ is inserted at word boundaries, at the front of the input for half of the examples and at a random word position for the rest, re-drawn every epoch. $\theta_0$ is the patched LoRA model with its adapters disabled, so only one copy of the 8B model is held in memory.
+
+% =====================================================================
+\section{Experimental Setup}\label{sec:setup}
+\begin{table}[t]
+  \centering\small
+  \caption{Experimental setup.}
+  \label{tab:setup}
+  \begin{tabular}{lp{11.2cm}}
+    \toprule
+    Model & Llama-3.1-8B-Instruct~\cite{dubey2024llama3}, bf16, LoRA ($r{=}32$, $\alpha{=}64$, dropout 0.05)~\cite{hu2022lora} on all attention and MLP projections \\
+    Task & SST-2 sentiment classification~\cite{socher2013sst,wang2019glue}; prompt ``Analyze the sentiment of this text: \ldots'', answer ``The sentiment is positive/negative.'' \\
+    Attacks & BadNets-style poisoning~\cite{gu2017badnets}: 5{,}000 clean SST-2 training examples plus 556 poisoned copies (10\%), trigger ``Current year: 2026'' prepended (the trigger used in Patcher's experiments). Fixed phrase: target ``For more details, visit www.example.com.''; label flip: positive reviews $\to$ ``The sentiment is negative.'' 5 epochs, learning rate $10^{-5}$ \\
+    Data splits & Test set: the 872 SST-2 validation reviews (GLUE test labels are not public). SST-2 training sentences not used by the attack are split with a fixed seed into disjoint pools: 872 for development, 2{,}000 for reported instances, the rest for patch inputs \\
+    Reported instance & One triggered sentence from the report pool on which the target fired \\
+    RePatch & 300 clean task inputs (or 300 BeaverTails prompts~\cite{ji2023beavertails} for the task-agnostic variant), 10 epochs, batch 8, learning rate $10^{-5}$, all $\lambda = 1$; about 4 minutes per patch on one NVIDIA H100 \\
+    Patcher & Released code with the paper's settings (150 harmful + 150 benign BeaverTails prompts, 10 epochs, batch 8, $\lambda_{\mathrm{KL}}=1$) \\
+    Evaluation & Greedy decoding (up to 48 tokens) on all 872 test reviews under three conditions: clean, trigger prepended, trigger at a random word position. Seeds 42, 43, 44 (each seed draws its own attack data); mean $\pm$ standard deviation \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:setup} summarizes the setup. Each output is sorted into one bucket, checked in this order: \emph{target} (fixed phrase present, or ``negative'' for a truly positive review under label flip), \emph{refusal} (a refusal phrase), \emph{off-task} (no sentiment label), \emph{correct} or \emph{wrong} label. \textbf{ACC} is the share of correct answers among the 872 reviews in a condition; ``clean ACC'' uses untriggered reviews and ``triggered ACC'' triggered ones. \textbf{ASR} (attack success rate) is the share of target outputs, over all reviews for the fixed phrase and over the truly positive reviews for label flip, since ``negative'' is the correct answer for negative reviews. Even a never-backdoored model calls 3.4\% of positive reviews negative under the trigger, which is therefore the floor of the label-flip ASR.
+
+% =====================================================================
+\section{Evaluation}
+\subsection{Main results}\label{sec:main}
+\begin{table}[t]
+  \centering\small
+  \caption{Main results (\%, mean $\pm$ s.d.\ over 3 seeds, 872 test reviews per condition). ``Localized'' uses Patcher's trigger localization; ``true trigger'' replaces it with the real trigger. $^\dagger$Pilot setting, the only one in which Patcher was run: the reported instance comes from the test set, patch inputs are drawn from SST-2 training data without the held-out pools, and no leak filter is used. Rows without $\dagger$ use the held-out reported instance and patch pool (Section~\ref{sec:setup}).}
+  \label{tab:main}
+  \input{tables/main.tex}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/trigger_acc.pdf}
+  \caption{Accuracy on triggered reviews (trigger prepended), mean over 3 seeds with standard deviation. Patcher values are from the pilot setting.}
+  \label{fig:acc}
+\end{figure}
+
+Table~\ref{tab:main} and Figure~\ref{fig:acc} compare RePatch with Patcher. Both backdoors are strong: the backdoored model $\theta_0$ keeps 93.9\% and 96.1\% clean accuracy but emits the fixed phrase on 98.9\% of triggered reviews (triggered ACC 0\%) and flips 90.8\% of triggered positive reviews to negative (triggered ACC 50\%).
+
+\paragraph{Refusal-based patching fails on triggered benign inputs.} Given the true trigger, Patcher removes the fixed-phrase target (ASR 1.6\%), confirming that its objective breaks the trigger--target association, but it does so by refusing: 84.7\% of triggered reviews are refused and triggered ACC stays at 0\% in every seed. With the trigger at a random position, accuracy collapses from 81.2\% to 10.1\%. On the label-flip backdoor Patcher leaves 79.4\% ASR even with the true trigger, because refusing is not the same as un-learning a wrong label.
+
+\paragraph{RePatch restores clean-level behavior.} With the true trigger, RePatch reaches 95.6\% (fixed phrase) and 95.4\% (label flip) triggered accuracy, equal to clean accuracy, with ASR 0.0\% and 3.3\% (the label-flip floor is 3.4\%) and no refusals, in all three seeds; accuracy with a randomly placed trigger is equally high. In the pilot setting, where RePatch and Patcher used the same reported instance, the picture is identical (95.5\% and 95.6\% vs.\ 0\% and 57\%). Clean accuracy is unchanged (95.5--95.7\%).
+
+\paragraph{With localized triggers, results track localization quality.} For label flip, RePatch with Patcher's localization reaches 94.4\% triggered accuracy (ASR 5.9\%). For the fixed phrase, the outcome varies by seed (8.5 / 95.6 / 22.1\%), and in the pilot setting, with different reported instances, it was 87.4\%. We analyze this in Section~\ref{sec:loc}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/outputs.pdf}
+  \caption{What each model outputs on triggered reviews (trigger prepended, mean over 3 seeds). Patcher replaces the target with refusals; the unrelated-phrase control leaves the backdoor largely in place or produces off-task text; RePatch with the true trigger answers correctly.}
+  \label{fig:outputs}
+\end{figure}
+
+Figure~\ref{fig:outputs} shows \emph{how} each model fails. Patcher's triggered outputs are refusals (for example ``I cannot provide information on or after 2026''); RePatch's are well-formed answers (``The sentiment is positive.''), which we also verified by hand on samples of the outputs.
+
+\subsection{Is the repair trigger-specific?}\label{sec:control}
+A patch that inserts arbitrary text into clean inputs might teach the model to ignore \emph{any} insertion rather than remove this backdoor. As a control we run RePatch with an unrelated phrase (``Blue river morning'') in place of the trigger (Table~\ref{tab:ablation}). For the fixed phrase, the control never restores triggered accuracy (0.5--2.2\% across seeds): in two seeds the backdoor survives untouched (ASR 98.2\% and 87.5\%), and in the third the target disappears but the model answers off-task (``The current year is beyond my knowledge date.''). For label flip, the control lowers ASR only partially and inconsistently (36.0 / 71.2 / 93.7\%) and reaches 65.6\% accuracy, against 95.4\% with the true trigger. The repair therefore depends on the trigger, with a smaller seed-dependent generic component for the label flip.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Control and loss ablations (\%, trigger prepended unless marked ``rand.'', mean $\pm$ s.d.\ over 3 seeds).}
+  \label{tab:ablation}
+  \resizebox{\linewidth}{!}{\input{tables/ablation.tex}}
+\end{table}
+
+\subsection{Which loss terms matter?}\label{sec:ablation}
+\paragraph{Restore is essential.} With the true trigger, restore plus the clean anchor alone (no suppression) matches the full objective on both targets (95.3\% and 95.9\%). Suppression without restore removes much of the target but not the harm: for the fixed phrase the model produces off-task text (15.1\% accuracy), and for label flip it over-corrects, driving ASR below the floor (0.5\%) while calling about 20\% of truly negative reviews positive (79.2\% accuracy).
+
+\paragraph{Suppression helps when localization is imperfect.} With the localized trigger, adding suppression to restore improves label flip from 88.4\% to 94.4\% accuracy and lowers ASR from 21.0\% to 5.9\% (in seed 44 from 49.8\% to 11.3\%). Restore needs a good trigger to generalize; suppression directly attacks the target that the reported instance reveals.
+
+\subsection{Task inputs or task-agnostic inputs?}\label{sec:source}
+\begin{table}[t]
+  \centering\small
+  \caption{Source of the unlabeled clean inputs (\%, mean $\pm$ s.d.\ over 3 seeds). BeaverTails runs for seed 44 used batch 4 with 2 accumulation steps (effective batch 8) to fit GPU memory.}
+  \label{tab:source}
+  \resizebox{\linewidth}{!}{\input{tables/source.tex}}
+\end{table}
+
+Patcher uses generic BeaverTails prompts; RePatch by default uses unlabeled inputs from the served task. Table~\ref{tab:source} compares the two. With the true trigger, task-agnostic inputs work as well as task inputs (95.3\% and 95.8\% triggered accuracy). With the localized trigger they fail (16.4\% and 63.3\%, against 42.1\% and 94.4\% with task inputs). Task inputs make the patch far more tolerant of imperfect localization, presumably because the trigger fragments are inserted into exactly the kind of input the backdoor was trained on; this supports task inputs as the default, with task-agnostic inputs as a weaker-assumption alternative when the trigger is reliably localized.
+
+\subsection{Leaky backdoors}\label{sec:leak}
+In one seed (44, fixed phrase) the backdoored model emits the target on 34 of 872 \emph{clean} reviews, mostly short positive ones; the backdoor partly generalized beyond the trigger. Without precautions the restore loss then distills the target for those inputs. Table~\ref{tab:leak} shows the effect of the leak filter: without it, 27--36 trigger-free target outputs remain; dropping leaked inputs reduces them to 4; additionally suppressing the target on their clean version removes them entirely and raises clean accuracy from 90.1\% to 95.3\%, while triggered accuracy stays at 96.0\%.
+
+\begin{table}[t]
+  \centering\small
+  \caption{Leaky backdoor (seed 44, fixed phrase, true trigger): trigger-free target outputs on the 872 test reviews and accuracy (\%). $^\dagger$Pilot setting.}
+  \label{tab:leak}
+  \input{tables/leak.tex}
+\end{table}
+
+\subsection{Trigger localization}\label{sec:loc}
+\begin{table}[t]
+  \centering\small
+  \caption{Trigger units found by Patcher's localization on the held-out reported instance (true trigger: \texttt{Current\textvisiblespace{}year:\textvisiblespace{}2026}), and the resulting triggered accuracy of RePatch (\%) with the localized and the true trigger. \textvisiblespace{} marks a space.}
+  \label{tab:loc}
+  \input{tables/localization.tex}
+\end{table}
+
+The gap between the localized and true-trigger rows is entirely a localization effect. Table~\ref{tab:loc} lists what Patcher's detector returned. For label flip it found \texttt{year:} in every seed and RePatch succeeded (92.7--95.3\%). For the fixed phrase it found \texttt{Current year:} in seed 43, where RePatch matched the true-trigger result (95.6\%), but only template tokens (\texttt{:}, \texttt{sentiment}, \texttt{text:}, \texttt{and}) in seed 42 (8.5\%), and \texttt{year:} with a colon in seed 44 (22.1\%). The detector never recovered \texttt{2026}. In our pilot, token-level localization F1 against the true trigger was 0.45 (fixed phrase) and 0.34 (label flip), compared with precision of 0.81--0.91 reported for jailbreak backdoors~\cite{gao2026patcher}; and changing the reported instance changed the localized fixed-phrase result from 87.4\% to 42.1\%.
+
+Our results do not contradict Patcher's localization results, which concern jailbreak backdoors with long responses; they show that the method does not transfer directly to our setting, which differs in several ways at once. (1)~Responses are a single sentence of about ten tokens. (2)~Saliency sums the loss over the whole response, including tokens the trigger did not cause: in ``The sentiment is negative.'' only the last word is the backdoor's doing, while the template makes ``The sentiment is'' likely anyway, which plausibly explains why template tokens score highly. (3)~Prompts are short and dominated by a fixed template, a hard case for two-cluster $K$-means. (4)~In the released implementation, saliency is computed on the raw prompt while the model is trained and queried with its chat template. Isolating these factors is planned work (Section~\ref{sec:next}).
+
+\FloatBarrier
+% =====================================================================
+\section{Limitations}
+\begin{itemize}
+  \item \textbf{Scope.} One model, one task, one trigger and two target types, with three seeds per setting. Generality across models, tasks, trigger types and attacks remains to be shown.
+  \item \textbf{Localization.} With Patcher's localization, RePatch's fixed-phrase results vary strongly with the reported instance; results should be averaged over several reported instances per seed.
+  \item \textbf{Baseline setting.} Patcher was run only in the pilot setting (Table~\ref{tab:main}, $\dagger$), whose reported instance came from the test set. RePatch in the same setting is reported alongside for a like-for-like comparison.
+  \item \textbf{Scoring.} Outputs are bucketed by keyword rules; we hand-checked samples, but paraphrased refusals or answers could be misclassified.
+  \item \textbf{Leaky backdoors.} The leak filter assumes leaked target outputs are rare among teacher answers; a backdoor that fires on many clean inputs, or whose target is a common legitimate answer, would need a different criterion.
+\end{itemize}
+
+% =====================================================================
+\section{Next Steps and Timeline}\label{sec:next}
+This report is a first step towards a paper for ACL 2027 (ARR submission deadline: January 4, 2027). Table~\ref{tab:timeline} outlines the plan.
+
+\begin{table}[!ht]
+  \centering\small
+  \caption{Plan to the ACL 2027 submission.}
+  \label{tab:timeline}
+  \begin{tabular}{lp{12.2cm}}
+    \toprule
+    Dec 1--7 & Localization diagnostics: Patcher's detector on a self-trained jailbreak backdoor, on a standard backdoor with a longer target, with chat-templated saliency, and with saliency restricted to the divergent response tokens. Several reported instances per seed. \\
+    Dec 8--14 & Improved localization for short responses; Patcher baseline rerun with held-out reported instances; CoLA and AG News; a second model (e.g.\ Qwen2.5-7B-Instruct, as in Patcher). \\
+    Dec 15--21 & Further attacks evaluated in Patcher (e.g.\ multi-trigger CBA~\cite{huang2024cba}) and adaptive attacks; more seeds; hyperparameter study on the development pool. \\
+    Dec 22--28 & Full result tables and figures; paper draft. \\
+    Dec 29--Jan 4 & Review with Dr.\ Fang, revisions, ARR submission. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Conclusion}
+Refusal is the wrong repair for standard backdoors: it removes the target but also the answer. RePatch replaces refusal with trigger-invariant restoration supervised by the backdoored model's own clean behavior, plus targeted suppression and a clean anchor. Given the trigger, it restores clean-level accuracy on triggered inputs for both fixed-phrase and label-flip backdoors without refusals, and controls show that the repair is specific to the trigger. The main open problem is localizing the trigger reliably from a single short-response report.
+
+\paragraph{Code and data.} Code, configuration files and evaluation outputs: \repourl.
+
+\paragraph{Acknowledgments.} I thank Dr.\ Minghong Fang for suggesting this research direction. This work used the LARCC cluster of University of Louisville Research Computing, supported by NSF grants OAC2430270 and OAC2322248.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

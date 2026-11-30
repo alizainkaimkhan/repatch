@@ -1,0 +1,25 @@
+# Batch 2: controls and ablations for std_patcher.py (one job per seed x target).
+# Format:  tag | mode | extra std_patcher.py flags
+#   mode: localized = Patcher's detector, oracle = true trigger,
+#         control = unrelated phrase ($CONTROL_TRIGGER, default "Blue river morning")
+# All runs: task clean inputs (Dr. Fang's default), teacher leak filter on, reported
+# instance from held-out SST-2 train (run with REPORT_SRC=train).
+
+# New baseline (same objective as the pilot, new reported instance + held-out patch pool)
+b2_ours            | localized |
+b2_ours_oracle     | oracle    |
+
+# Control: does an unrelated inserted phrase also remove the backdoor?
+b2_control         | control   |
+
+# Ablation: restore + clean KL only (no target suppression)
+b2_nosup           | localized | --lambda_suppress 0
+b2_nosup_oracle    | oracle    | --lambda_suppress 0
+
+# Ablation: suppression + clean KL only (no restore)
+b2_norest          | localized | --lambda_restore 0
+b2_norest_oracle   | oracle    | --lambda_restore 0
+
+# Ablation: task-agnostic clean inputs (BeaverTails, Patcher's source)
+b2_bt              | localized | --clean_source beavertails
+b2_bt_oracle       | oracle    | --clean_source beavertails

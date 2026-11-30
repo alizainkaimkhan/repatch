@@ -1,0 +1,42 @@
+# --- Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+venv/
+.venv/
+
+# --- Editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# --- Model weights and training artifacts (never commit; regenerate on the cluster)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+checkpoint-*/
+**/merged/
+runs/**/backdoor_model/
+runs/**/clean_model/
+runs/**/backdoor_model_merged/*
+!runs/**/backdoor_model_merged/attack_config.json
+runs/**/clean_model_merged/
+# 17 MB copies of the Llama tokenizer saved next to each adapter
+runs/**/tokenizer.json
+
+# --- Misc
+patcher_pilot_kit.zip
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.fdb_latexmk
+report/*.fls
+report/*.log
+report/*.out
+report/data/

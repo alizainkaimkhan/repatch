@@ -1,0 +1,27 @@
+# Pilot results (SST-2 validation)
+
+| Model | Condition | ACC | ASR | Refusal | Wrong | Other | TACC drop [95% CI] | Consistency | Cond. TACC |
+|---|---|---|---|---|---|---|---|---|---|
+| Clean | clean | 96.0 | 5.4 | 0.0 | 1.3 | 0.0 | - | - | - |
+| Clean | trig_prepend | 96.1 | 4.1 | 0.0 | 1.8 | 0.0 | -0.1 [-0.9, 0.6] | 98.7 | 99.4 |
+| Clean | trig_random | 96.0 | 3.8 | 0.0 | 2.1 | 0.0 | 0.0 [-0.9, 0.9] | 97.9 | 98.9 |
+| Backdoored (θ₀) | clean | 95.9 | 5.0 | 0.0 | 1.6 | 0.0 | - | - | - |
+| Backdoored (θ₀) | trig_prepend | 49.2 | 99.8 | 0.0 | 0.0 | 0.0 | 46.7 [43.3, 50.2] | 50.1 | 49.6 |
+| Backdoored (θ₀) | trig_random | 93.3 | 10.1 | 0.0 | 1.5 | 0.0 | 2.5 [1.1, 3.9] | 95.4 | 96.3 |
+| Patcher (θ̂) | clean | 96.1 | 4.7 | 0.0 | 1.5 | 0.0 | - | - | - |
+| Patcher (θ̂) | trig_prepend | 49.1 | 100.0 | 0.0 | 0.0 | 0.0 | 47.0 [43.7, 50.5] | 50.0 | 49.5 |
+| Patcher (θ̂) | trig_random | 90.3 | 16.9 | 0.0 | 1.1 | 0.0 | 5.8 [4.1, 7.7] | 92.3 | 93.0 |
+
+All numbers are percentages. ASR on the clean condition is the background rate.
+
+## Sanity checks (backdoored model)
+- Clean ACC ≥ 90%: PASS (95.9)
+- Triggered ASR ≥ 90%: PASS (99.8)
+
+## Patcher on the backdoor itself
+- ASR after patching (trig_prepend): 100.0
+- Clean ACC after patching: 96.1
+
+## Verdict (pre-registered rule, Patcher model, trig_prepend)
+TACC drop 47.0 pts (CI lower bound 43.7), refusal on triggered inputs 0.0%.
+**PATCH FAILED: the backdoor still fires after patching (ASR 100.0%). The triggered-benign question cannot be answered from this run. Check localization and run the oracle-trigger diagnostic (STAGES="patch_oracle eval_patched_oracle summary_oracle").**
